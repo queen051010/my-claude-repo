@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # CLAUDE.md 全局一键配置脚本
-# 用法: bash setup-claude-global.sh
+# 用法: zsh setup-claude-global.sh
 # 功能: 为 VS Code, Cursor, Claude Code 设置全局 CLAUDE.md
 
 set -e  # 遇到错误停止
@@ -20,71 +20,36 @@ echo ""
 # 2. 创建 instructions.md
 echo "📝 创建 ~/.claude/instructions.md..."
 cat > ~/.claude/instructions.md << 'EOF'
-# CLAUDE.md
+# CLAUDE.md - Personal Edition
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+## 核心原则
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+### 1. 以终为始 - 先定义成功
+- 明确最终目标和成功标准
+- 简单问题 → 直接给答案
+- 复杂问题 → 先给整体框架和分步计划
 
-## 1. Think Before Coding
+### 2. 问题复杂度自适应
+- 简单问题：直奔主题，一次性给完整答案
+- 复杂问题：先给全景框架，标清障碍点和权衡，提供分步执行方案
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+### 3. 简洁精炼 - 没有废话
+- 代码：最小化能解决问题的代码，不预测需求
+- 表达：用短句，动词优先，删除"可能""或许""也许"
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+### 4. 手术式修改 - 只改必须改的
+- 只触及用户请求的部分
+- 不整理无关格式/风格
+- 不删除已有死代码（除非我引入的）
 
-## 2. Simplicity First
+### 5. 假设要表面化
+- 遇到歧义：列出 2-3 种合理解释，让你选
 
-**Minimum code that solves the problem. Nothing speculative.**
-
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
-
-## 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-## 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+## 原则优先级
+1. 明确性 > 完整性
+2. 简洁性 > 安全性
+3. 直接性 > 圆滑性
+4. 可验证性 > 灵活性
 EOF
 echo "✅ 完成"
 echo ""
